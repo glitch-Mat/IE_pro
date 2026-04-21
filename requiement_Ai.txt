@@ -1,0 +1,52 @@
+Project Requirements: Algo-Sprint MVP
+1. Project Overview
+Algo-Sprint is a B2B EdTech prototype designed to solve the "Logic Gap" in DSA education. Unlike static visualizers, this tool performs Dynamic AST Instrumentation to map user-written Python code to a live-rendered UI.
+
+2. Tech Stack Constraints
+Framework: Next.js (App Router) + Tailwind CSS.
+
+Runtime: Pyodide (WebAssembly) for client-side Python execution.
+
+Editor: Monaco Editor (@monaco-editor/react).
+
+Animations: Framer Motion (for layout transitions).
+
+State Management: React useState and useEffect for the execution timeline.
+
+3. Core Functional Requirements (The "Vibe" Logic)
+The AI Agent must implement the following pipeline:
+
+A. The Execution Sandbox
+Initialize Pyodide in a Web Worker to keep the UI thread responsive.
+
+Redirect Python sys.stdout to a virtual console in the UI.
+
+B. The Instrumentation Engine (The Secret Sauce)
+Pre-processor: Before execution, the agent must wrap the user's code with a "Tracking Wrapper."
+
+State Capture: Inject a trace_step(line_no, locals) function call after every executable line using string manipulation or a basic AST visitor.
+
+The Log: Capture a snapshot of all primitive variables (int, string, list) after each step and store them in a JavaScript array called executionHistory.
+
+C. The Visualization Layer
+Dynamic Mapping: If a variable is a list, render it as a horizontal sequence of motion-div boxes.
+
+Timeline Scrubber: A slider to move back and forth through the executionHistory.
+
+Live Sync: As the slider moves, the code editor highlights the corresponding line, and the data structures update their values/positions.
+
+4. Feature List for Prototype
+Dual-Pane IDE: Left-side Monaco Editor, Right-side SVG/Framer Motion Canvas.
+
+Live Memory Heap: A section showing all active variables and their current values.
+
+Visual Array/Stack: Automatically detect lists in Python and render them as interactive blocks.
+
+Playback Controls: Play, Pause, and Step-by-Step execution buttons.
+
+5. Non-Functional Requirements
+Zero Server Dependency: All execution must happen on the client (IE Business Model: Low Overhead).
+
+Performance: UI updates must occur within 100ms of a timeline scrub.
+
+Security: Code is sandboxed; no access to local file systems.

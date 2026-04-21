@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+:root {
+  --background: #1a1c23;
+  --foreground: #e2e8f0;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  
+  /* Claymorphism Shadows for Dark Theme */
+  --shadow-clay: inset 4px 4px 8px rgba(255, 255, 255, 0.05), inset -4px -4px 8px rgba(0, 0, 0, 0.4), 8px 8px 16px rgba(0,0,0,0.3);
+  --shadow-clay-sm: inset 2px 2px 4px rgba(255, 255, 255, 0.05), inset -2px -2px 4px rgba(0, 0, 0, 0.4), 4px 4px 8px rgba(0,0,0,0.3);
+  --shadow-clay-pressed: inset 4px 4px 8px rgba(0, 0, 0, 0.4), inset -4px -4px 8px rgba(255, 255, 255, 0.02);
+  
+  /* Colors */
+  --color-clay-bg: #1a1c23;
+  --color-clay-surface: #252830;
+  --color-clay-card: #2a2e37;
+  --color-clay-primary: #6366f1;
+  --color-clay-accent: #10b981;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar for better UI */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+::-webkit-scrollbar-thumb {
+  background: #374151;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #4b5563;
+}
